@@ -2,7 +2,10 @@
   <div id="app">
     <nav>
       <router-link to="/">Home</router-link> |
-      <router-link to="/about">About</router-link>
+      <router-link to="/todo-list">TODO</router-link> | 
+      <router-link to="/issue-list">Issues</router-link> | 
+      <router-link to="/my-vue">MyVue</router-link> |
+      <router-link to="/todos-issues">Todo-Issues</router-link> 
     </nav>
     <router-view/>
   </div>
