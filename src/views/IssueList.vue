@@ -6,25 +6,18 @@
     </el-button>
     <el-row :gutter="12">
       <!-- Code 1 -->
-      <el-col :key="issue.id" :span="12" v-for="issue in issues">
-        <el-card class="box-card" shadow="hover" style="margin: 5px 0;">
-          <el-row :gutter="12">
-            <!-- Code 2 -->
-            <el-col :span="21">
-              {{ issue.title }}
-            </el-col>
-            <el-col :span="3">
-              <el-button @click="closeIssue(issue.number)" circle="" icon="el-icon-check" type="success" >
-              </el-button>
-            </el-col>
-          </el-row>
-        </el-card>
-      </el-col>
+      <todo-item :key="issue.id" :span="12" v-for="( issue, index ) in issues"
+        :todo="issue.title" 
+        :index="index"
+        @remove="closeIssue(index)">
+
+      </todo-item>
     </el-row>
     </div>
 </template>
 <script>
-    import axios from 'axios';
+    import TodoItem from '@/components/TodoItem.vue';
+import axios from 'axios';
 
 
     const client = axios.create({  //--1
@@ -39,6 +32,9 @@
 
     export default {
         name: 'IssueList',
+        components:{
+         TodoItem
+    },
         data() {
             return {
                 issues: []

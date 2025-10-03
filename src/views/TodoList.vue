@@ -6,20 +6,12 @@
     </form>
     
      <el-row :gutter="10">
-      <el-col :span="24" v-for="(task, index) in newTasks" :key="index">
-        <el-card class="box-card" shadow="hover" style="margin: 5px 0;">
-          <el-row :gutter="12">
-            <el-col :span="21">
-               {{ task }}
-            </el-col>
-            <el-col :span="3">
-              <el-button type="text" @click="removeTask(index)">done</el-button>
-            </el-col>
-          </el-row>
-          
-         
-        </el-card>
-      </el-col>
+      <todo-item  :key="index" v-for="( task, index ) in newTasks"  
+        :todo="task" 
+        :index="index"
+        @remove="removeTask(index)">
+      </todo-item>
+
      </el-row>
 
      
@@ -28,8 +20,13 @@
   
 </template>
 <script>
+import TodoItem from '@/components/TodoItem.vue';
+
 export default {
   name: 'TodoList',
+  components:{
+         TodoItem
+    },
   data() {
     return {
       task:"",
